@@ -7,31 +7,14 @@ metadata:
 spec:
   affinity:
     nodeAffinity:
-      # Hard Rule
       requiredDuringSchedulingIgnoredDuringExecution:
         nodeSelectorTerms:
         - matchExpressions:
-          - key: topology.kubernetes.io/zone
+          - key: disktype
             operator: In
             values:
-            - us-east-1d
-            - us-east-1c
-      # Soft Rule
-      preferredDuringSchedulingIgnoredDuringExecution:
-      - weight: 100
-        preference:
-          matchExpressions:
-          - key: project
-            operator: In
-            values:
-            - roboshopp
-      - weight: 10
-        preference:
-          matchExpressions:
-          - key: project
-            operator: In
-            values:
-            - amazon
+            - us-east-1b          
   containers:
-  - name: nginx
-    image: nginx
+    - name: nginx
+      image: nginx
+ 
