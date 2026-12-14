@@ -16,22 +16,42 @@ spec:
             - us-east-1b
             - us-east-1d
 
-        preferredDuringSchedulingIgnoredDuringExecution:  
+       
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-affinity
+  labels:
+    env: test
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: disktype
+                operator: In
+                values:
+                  - us-east-1b
+                  - us-east-1d
+
+      preferredDuringSchedulingIgnoredDuringExecution:
         - weight: 100
           preference:
-          matchExpressions:
-          - key: project
-            operator: In
-            values:
-            - roboshop  
-        -  weight: 10
-           preference:
-           matchExpressions:
-          - key: project
-           operator: In
-           values:
-            - amazon                 
+            matchExpressions:
+              - key: project
+                operator: In
+                values:
+                  - roboshop
+
+        - weight: 10
+          preference:
+            matchExpressions:
+              - key: project
+                operator: In
+                values:
+                  - amazon
+
   containers:
     - name: nginx
       image: nginx
- 
