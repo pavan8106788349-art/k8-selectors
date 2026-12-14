@@ -8,3 +8,24 @@ spec:
   containers:
   - name: nginx
     image: nginx
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod2
+  labels:
+    tier: backend
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: tier
+            operator: In
+            values:
+            - backend
+      topologyKey: topology.kubernetes.io/zone     
+  containers:
+  - name: nginx
+    image: nginx 
