@@ -1,3 +1,4 @@
+
 apiVersion: v1
 kind: Pod
 metadata:
@@ -6,12 +7,12 @@ metadata:
     env: test
 spec:
   containers:
-  - name: nginx
-    image: nginx
-  nodeselector:
-    project: roboshop  
+    - name: nginx
+      image: nginx
+  nodeSelector:
+    project: roboshop
   tolerations:
-  - key: "project"
-    operator: "Equal"
-    value: "roboshop"
-    effect: "NoExecute"
+    - key: "project"
+      operator: "Equal"
+      value: "roboshop"
+      effect: "NoExecute"
